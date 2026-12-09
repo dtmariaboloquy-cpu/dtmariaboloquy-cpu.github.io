@@ -88,6 +88,29 @@ section{padding:84px 0}
 .paso b{display:block;font-size:17px}.paso span{color:var(--sub);font-size:15px}
 /* contacto */
 .cont{display:flex;gap:14px;flex-wrap:wrap}
+/* derechos del consumidor */
+.legal{background:var(--ama);color:var(--tinta)}
+.legal .c{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.legal span{font-size:13.5px;font-weight:600}
+.legal button,.pie-legal button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--tinta);background:var(--tinta);color:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;min-height:40px}
+.legal button.borde{background:transparent;color:var(--tinta)}
+.pie-legal{display:flex;gap:10px;flex-wrap:wrap}
+.pie-legal button{background:transparent;border-color:#d9d4c8;color:#fff;font-size:13.5px;padding:6px 14px;min-height:36px}
+dialog.fl{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--carta);color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.fl::backdrop{background:rgba(20,20,18,.6)}
+.fl .cab{display:flex;align-items:center;gap:12px;padding:18px 20px 6px}
+.fl .cab h2{font-size:30px}
+.fl .cerrar{margin-left:auto;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--sub);width:44px;height:44px}
+.fl form{padding:6px 20px 20px;display:grid;gap:12px}
+.fl p{margin:0;color:var(--sub);font-size:14.5px}
+.fl label{display:block;font-weight:600;font-size:14px}
+.fl input,.fl select,.fl textarea{display:block;margin-top:5px;font:inherit;font-weight:400;font-size:16px;border:1px solid #cfc9bc;border-radius:10px;padding:10px 12px;background:#fff;color:var(--tinta);width:100%}
+.fl textarea{min-height:80px;resize:vertical}
+.fl .opc{font-weight:400;color:var(--sub)}
+.fl .acc{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.fl .ok{padding:6px 20px 22px;display:grid;gap:12px}
+.fl .cod{font-family:'Barlow Condensed',Arial,sans-serif;font-size:30px;font-weight:800;letter-spacing:1px;background:var(--crema);border-radius:12px;padding:10px 14px;text-align:center}
+.fl .err{color:#b42318;font-weight:600;font-size:14px}
 footer{background:var(--tinta);color:#a9a397;padding:34px 0;font-size:14px}
 footer .c{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 footer a{color:#d9d4c8}
@@ -98,6 +121,11 @@ footer a{color:#d9d4c8}
   <a class="marca" href="#"><svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="16" fill="#FFD400"/><path d="M16 60V20h7l17 23 17-23h7v40h-8V34L40 54 24 34v26z" fill="#141412"/><rect x="14" y="64" width="52" height="3" fill="#141412"/></svg><b>METODIKA</b></a>
   <div class="links"><a href="#app">La app</a><a href="#planes">Planes</a><a href="#tienda">Tienda</a><a href="#contacto">Contacto</a><a class="btn ama" href="https://dtmariaboloquy-cpu.github.io/metodika-clubes/">Entrar a la app</a></div>
 </div></nav>
+<div class="legal" role="region" aria-label="Derechos del consumidor"><div class="c">
+  <span>¿Compraste y te arrepentiste, o querés dar de baja el servicio?</span>
+  <button type="button" data-fl="arrep">Arrepentimiento</button>
+  <button type="button" class="borde" data-fl="baja">Baja de servicio</button>
+</div></div>
 
 <header class="hero"><div class="c">
   <div>
@@ -187,9 +215,67 @@ footer a{color:#d9d4c8}
   </div>
 </div></section>
 
-<footer><div class="c"><b style="color:#fff;font-family:'Barlow Condensed';letter-spacing:3px;font-size:18px">METODIKA</b><span>Método · Cancha · Equipo</span><span style="margin-left:auto">© 2026 Metodika · <a href="https://dtmariaboloquy-cpu.github.io/metodika-clubes/">Entrar a la app</a></span></div></footer>
+<footer><div class="c"><b style="color:#fff;font-family:'Barlow Condensed';letter-spacing:3px;font-size:18px">METODIKA</b><span>Método · Cancha · Equipo</span><span style="margin-left:auto"><div class="pie-legal"><button type="button" data-fl="arrep">Arrepentimiento</button><button type="button" data-fl="baja">Baja de servicio</button></div></span><span>© 2026 Metodika · <a href="https://dtmariaboloquy-cpu.github.io/metodika-clubes/">Entrar a la app</a></span></div></footer>
 
+
+<dialog class="fl" id="fl-arrep" aria-labelledby="fl-arrep-t"><div class="cab"><h2 id="fl-arrep-t">Arrepentimiento</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+<form data-tipo="Arrepentimiento" novalidate>
+  <p>Completá tus datos para pedir que se deje sin efecto tu compra. No hace falta iniciar sesión.</p>
+  <label>Nombre y apellido<input name="Nombre y apellido" required autocomplete="name"></label>
+  <label>Correo electrónico<input name="Correo" type="email" required autocomplete="email"></label>
+  <label>Teléfono <span class="opc">(opcional)</span><input name="Teléfono" type="tel" autocomplete="tel"></label>
+  <label>¿Qué compraste?<select name="Compra" required><option value="">Elegí una opción</option><option>Plan Metodika Clubes</option><option>Kit Entrenador/a</option><option>Otro producto de la tienda</option></select></label>
+  <label>Fecha de compra<input name="Fecha de compra" type="date" required></label>
+  <label>Número de operación o comprobante <span class="opc">(opcional)</span><input name="Operación"></label>
+  <label>Comentario <span class="opc">(opcional)</span><textarea name="Comentario" maxlength="1000"></textarea></label>
+  <div class="err" hidden></div>
+  <div class="acc"><button type="button" class="btn borde" data-cerrar>Cancelar</button><button class="btn ama">Enviar solicitud</button></div>
+</form></dialog>
+<dialog class="fl" id="fl-baja" aria-labelledby="fl-baja-t"><div class="cab"><h2 id="fl-baja-t">Baja de servicio</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+<form data-tipo="Baja de servicio" novalidate>
+  <p>Completá tus datos para pedir la baja de tu plan. No hace falta iniciar sesión.</p>
+  <label>Nombre y apellido<input name="Nombre y apellido" required autocomplete="name"></label>
+  <label>Correo de la cuenta<input name="Correo" type="email" required autocomplete="email"></label>
+  <label>Nombre del club o equipo<input name="Club" required></label>
+  <label>Plan <span class="opc">(opcional)</span><select name="Plan"><option value="">No sé / no me acuerdo</option><option>DT y PF</option><option>Cuerpo técnico</option><option>Club</option></select></label>
+  <label>Motivo <span class="opc">(opcional)</span><textarea name="Motivo" maxlength="1000"></textarea></label>
+  <div class="err" hidden></div>
+  <div class="acc"><button type="button" class="btn borde" data-cerrar>Cancelar</button><button class="btn ama">Pedir la baja</button></div>
+</form></dialog>
 <script>
+
+/* Arrepentimiento y Baja de servicio */
+(function(){
+  const DEST='metodikaoficial26@gmail.com',ENVIO='formsubmit';
+  const abrir=k=>{const d=document.getElementById('fl-'+k);if(!d)return;const f=d.querySelector('form'),ok=d.querySelector('.ok');if(ok){ok.remove();f.hidden=false}
+    if(d.showModal)d.showModal();else d.setAttribute('open','');const p=f.querySelector('input');if(p)p.focus()};
+  document.querySelectorAll('[data-fl]').forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.fl)));
+  document.querySelectorAll('dialog.fl').forEach(d=>{d.querySelectorAll('[data-cerrar]').forEach(b=>b.addEventListener('click',()=>d.close?d.close():d.removeAttribute('open')));
+    d.addEventListener('click',e=>{if(e.target===d&&d.close)d.close()})});
+  const codigo=t=>{const n=new Date(),z=x=>String(x).padStart(2,'0'),r=Math.random().toString(36).slice(2,6).toUpperCase();
+    return (t==='Arrepentimiento'?'ARR':'BAJA')+'-'+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate())+'-'+r};
+  document.querySelectorAll('dialog.fl form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
+    const err=f.querySelector('.err');err.hidden=true;
+    const falta=[...f.elements].filter(x=>x.required&&!String(x.value).trim());
+    const mal=[...f.elements].filter(x=>x.type==='email'&&x.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value));
+    if(falta.length||mal.length){err.textContent=falta.length?'Completá los datos obligatorios.':'Revisá el correo electrónico.';err.hidden=false;(falta[0]||mal[0]).focus();return}
+    const tipo=f.dataset.tipo,cod=codigo(tipo),datos=[['Solicitud',tipo],['Código',cod],['Fecha y hora',new Date().toLocaleString('es-AR')]];
+    [...f.elements].filter(x=>x.name).forEach(x=>datos.push([x.name,String(x.value).trim()||'—']));
+    const asunto=tipo+' · '+cod,cuerpo=datos.map(([a,b])=>a+': '+b).join('\n');
+    const bt=f.querySelector('.btn.ama');bt.disabled=true;
+    let directo=false;
+    if(ENVIO==='formsubmit'){try{const fd={_subject:asunto,_template:'table',_captcha:'false'};datos.forEach(([a,b])=>fd[a]=b);
+      const r=await fetch('https://formsubmit.co/ajax/'+DEST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fd)});directo=r.ok}catch(x){directo=false}}
+    bt.disabled=false;
+    const mail='mailto:'+DEST+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
+    f.hidden=true;const ok=document.createElement('div');ok.className='ok';
+    ok.innerHTML=directo?'<p><b>Recibimos tu solicitud.</b> Te vamos a responder al correo que dejaste.</p><div class="cod"></div><p>Guardá este código: es el número de tu solicitud.</p><div class="acc"><button type="button" class="btn ama" data-cerrar>Listo</button></div>'
+      :'<p><b>Último paso:</b> se abre tu correo con la solicitud ya escrita. Tocá <b>Enviar</b> en tu correo para que nos llegue.</p><div class="cod"></div><p>Guardá este código: es el número de tu solicitud.</p><p>Si no se abre tu correo, escribinos a <a class="dst"></a> con este código.</p><div class="acc"><a class="btn borde abrir">Abrir mi correo otra vez</a><button type="button" class="btn ama" data-cerrar>Listo</button></div>';
+    ok.querySelector('.cod').textContent=cod;const dst=ok.querySelector('.dst');if(dst){dst.textContent=DEST;dst.href=mail}const ab=ok.querySelector('.abrir');if(ab)ab.href=mail;
+    f.after(ok);ok.querySelector('[data-cerrar]').addEventListener('click',()=>{f.closest('dialog').close();f.reset();ok.remove();f.hidden=false});
+    if(!directo)location.href=mail;
+  }));
+})();
 document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.p==='mes';document.querySelectorAll('.precio').forEach(p=>{p.innerHTML=(m?p.dataset.m:p.dataset.a)+' <small>'+(m?'/mes':'/año')+'</small>'})});
 </script>
 </body>
