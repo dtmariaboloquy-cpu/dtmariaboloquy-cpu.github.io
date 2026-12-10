@@ -102,6 +102,7 @@ dialog.fl::backdrop{background:rgba(20,20,18,.6)}
 .fl .cab h2{font-size:30px}
 .fl .cerrar{margin-left:auto;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--sub);width:44px;height:44px}
 .fl form{padding:6px 20px 20px;display:grid;gap:12px}
+.fl [hidden]{display:none!important}
 .fl p{margin:0;color:var(--sub);font-size:14.5px}
 .fl label{display:block;font-weight:600;font-size:14px}
 .fl input,.fl select,.fl textarea{display:block;margin-top:5px;font:inherit;font-weight:400;font-size:16px;border:1px solid #cfc9bc;border-radius:10px;padding:10px 12px;background:#fff;color:var(--tinta);width:100%}
@@ -246,7 +247,7 @@ footer a{color:#d9d4c8}
 
 /* Arrepentimiento y Baja de servicio */
 (function(){
-  const DEST='metodikaoficial26@gmail.com',ENVIO='formsubmit';
+  const DEST='metodikaoficial26@gmail.com',FS_ID='27fe97b418836ccedd69ff0841fa6ab5',ENVIO='formsubmit';
   const abrir=k=>{const d=document.getElementById('fl-'+k);if(!d)return;const f=d.querySelector('form'),ok=d.querySelector('.ok');if(ok){ok.remove();f.hidden=false}
     if(d.showModal)d.showModal();else d.setAttribute('open','');const p=f.querySelector('input');if(p)p.focus()};
   document.querySelectorAll('[data-fl]').forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.fl)));
@@ -262,11 +263,14 @@ footer a{color:#d9d4c8}
     const tipo=f.dataset.tipo,cod=codigo(tipo),datos=[['Solicitud',tipo],['Código',cod],['Fecha y hora',new Date().toLocaleString('es-AR')]];
     [...f.elements].filter(x=>x.name).forEach(x=>datos.push([x.name,String(x.value).trim()||'—']));
     const asunto=tipo+' · '+cod,cuerpo=datos.map(([a,b])=>a+': '+b).join('\n');
-    const bt=f.querySelector('.btn.ama');bt.disabled=true;
+    const bt=f.querySelector('.btn.ama'),btTx=bt.textContent;bt.disabled=true;bt.textContent='Enviando…';
     let directo=false;
-    if(ENVIO==='formsubmit'){try{const fd={_subject:asunto,_template:'table',_captcha:'false'};datos.forEach(([a,b])=>fd[a]=b);
-      const r=await fetch('https://formsubmit.co/ajax/'+DEST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fd)});directo=r.ok}catch(x){directo=false}}
-    bt.disabled=false;
+    if(ENVIO==='formsubmit'){const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>{if(ac)ac.abort()},15000);
+      try{const fd={_subject:asunto,_template:'table',_captcha:'false'};datos.forEach(([a,b])=>fd[a]=b);
+      const r=await fetch('https://formsubmit.co/ajax/'+FS_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fd),signal:ac?ac.signal:undefined});
+      let j={};try{j=await r.json()}catch(x){}
+      directo=r.ok&&(j.success===true||j.success==='true')}catch(x){directo=false}finally{clearTimeout(tm)}}
+    bt.disabled=false;bt.textContent=btTx;
     const mail='mailto:'+DEST+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
     f.hidden=true;const ok=document.createElement('div');ok.className='ok';
     ok.innerHTML=directo?'<p><b>Recibimos tu solicitud.</b> Te vamos a responder al correo que dejaste.</p><div class="cod"></div><p>Guardá este código: es el número de tu solicitud.</p><div class="acc"><button type="button" class="btn ama" data-cerrar>Listo</button></div>'
