@@ -94,7 +94,8 @@ section{padding:84px 0}
 .legal span{font-size:13.5px;font-weight:600}
 .legal button,.pie-legal button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--tinta);background:var(--tinta);color:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;min-height:40px}
 .legal button.borde{background:transparent;color:var(--tinta)}
-.pie-legal{display:flex;gap:10px;flex-wrap:wrap}
+.pie-legal{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pie-legal .pie-doc{color:#d9d4c8;font-weight:600;font-size:13.5px;padding:6px 4px}
 .pie-legal button{background:transparent;border-color:#d9d4c8;color:#fff;font-size:13.5px;padding:6px 14px;min-height:36px}
 dialog.fl{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--carta);color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.fl::backdrop{background:rgba(20,20,18,.6)}
@@ -154,7 +155,7 @@ footer a{color:#d9d4c8}
   <div class="g3">
     <div class="carta"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 10h16M9 5v14"/></svg></div><h3>Método</h3><p>Planificación por microciclos y sesiones, con una biblioteca de tareas lista para usar y adaptar.</p></div>
     <div class="carta"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Cancha</h3><p>Pizarra táctica, partidos en vivo, alineaciones, citaciones y videoanálisis para preparar cada fecha.</p></div>
-    <div class="carta"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/></svg></div><h3>Equipo</h3><p>Todo el cuerpo técnico conectado: cada uno entra con su cuenta y trabajan sobre la misma información.</p></div>
+    <div class="carta"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/></svg></div><h3>Equipo</h3><p>Todo el cuerpo técnico conectado: cada integrante entra con su cuenta y trabajan sobre la misma información.</p></div>
   </div>
 </div></section>
 
@@ -163,13 +164,13 @@ footer a{color:#d9d4c8}
   <div class="g4">
     <div class="mod"><b>Plantel</b><span>Fichas con foto, posición, datos y el informe de temporada en PDF.</span></div>
     <div class="mod"><b>Planificación</b><span>Microciclos, sesiones y carga de entrenamiento.</span></div>
-    <div class="mod"><b>Biblioteca de tareas</b><span>Más de 30 tareas base y ficha de tarea en PDF.</span></div>
+    <div class="mod"><b>Biblioteca de tareas</b><span>Más de 90 tareas base y ficha de tarea en PDF.</span></div>
     <div class="mod"><b>Pizarra táctica</b><span>Jugadas animadas, materiales, plantillas de pelota parada y video.</span></div>
     <div class="mod"><b>Partidos</b><span>Convocatoria, alineación, citación, hoja de partido y registro en vivo.</span></div>
     <div class="mod"><b>Análisis del rival</b><span>Informe táctico y pizarras para preparar la semana.</span></div>
     <div class="mod"><b>Videoanálisis</b><span>Etiquetado de acciones, clips y dibujo sobre el video.</span></div>
     <div class="mod"><b>Evaluaciones</b><span>Seguimiento técnico y táctico de cada jugador/a.</span></div>
-    <div class="mod"><b>Asistencia</b><span>Con link por WhatsApp para que cada uno confirme si va.</span></div>
+    <div class="mod"><b>Asistencia</b><span>Con link por WhatsApp para que cada jugador/a confirme si va.</span></div>
     <div class="mod"><b>Fixture</b><span>Partidos de la temporada y resultados.</span></div>
     <div class="mod"><b>Biblioteca de lectura</b><span>Material de formación para el cuerpo técnico.</span></div>
     <div class="mod"><b>En cualquier dispositivo</b><span>Compu, tablet y celular, con los datos en la nube.</span></div>
@@ -216,7 +217,7 @@ footer a{color:#d9d4c8}
   </div>
 </div></section>
 
-<footer><div class="c"><b style="color:#fff;font-family:'Barlow Condensed';letter-spacing:3px;font-size:18px">METODIKA</b><span>Método · Cancha · Equipo</span><span style="margin-left:auto"><div class="pie-legal"><button type="button" data-fl="arrep">Arrepentimiento</button><button type="button" data-fl="baja">Baja de servicio</button></div></span><span>© 2026 Metodika · <a href="https://dtmariaboloquy-cpu.github.io/metodika-clubes/">Entrar a la app</a></span></div></footer>
+<footer><div class="c"><b style="color:#fff;font-family:'Barlow Condensed';letter-spacing:3px;font-size:18px">METODIKA</b><span>Método · Cancha · Equipo</span><span style="margin-left:auto"><div class="pie-legal"><a class="pie-doc" href="/privacidad/">Privacidad</a><a class="pie-doc" href="/terminos/">Términos</a><button type="button" data-fl="arrep">Arrepentimiento</button><button type="button" data-fl="baja">Baja de servicio</button></div></span><span>© 2026 Metodika · <a href="https://dtmariaboloquy-cpu.github.io/metodika-clubes/">Entrar a la app</a></span></div></footer>
 
 
 <dialog class="fl" id="fl-arrep" aria-labelledby="fl-arrep-t"><div class="cab"><h2 id="fl-arrep-t">Arrepentimiento</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
@@ -251,6 +252,8 @@ footer a{color:#d9d4c8}
   const abrir=k=>{const d=document.getElementById('fl-'+k);if(!d)return;const f=d.querySelector('form'),ok=d.querySelector('.ok');if(ok){ok.remove();f.hidden=false}
     if(d.showModal)d.showModal();else d.setAttribute('open','');const p=f.querySelector('input');if(p)p.focus()};
   document.querySelectorAll('[data-fl]').forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.fl)));
+  const porLink=()=>{const h=(location.hash||'').toLowerCase();if(h==='#arrepentimiento')abrir('arrep');else if(h==='#baja')abrir('baja')};
+  window.addEventListener('hashchange',porLink);porLink();
   document.querySelectorAll('dialog.fl').forEach(d=>{d.querySelectorAll('[data-cerrar]').forEach(b=>b.addEventListener('click',()=>d.close?d.close():d.removeAttribute('open')));
     d.addEventListener('click',e=>{if(e.target===d&&d.close)d.close()})});
   const codigo=t=>{const n=new Date(),z=x=>String(x).padStart(2,'0'),r=Math.random().toString(36).slice(2,6).toUpperCase();
@@ -260,7 +263,7 @@ footer a{color:#d9d4c8}
     const falta=[...f.elements].filter(x=>x.required&&!String(x.value).trim());
     const mal=[...f.elements].filter(x=>x.type==='email'&&x.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value));
     if(falta.length||mal.length){err.textContent=falta.length?'Completá los datos obligatorios.':'Revisá el correo electrónico.';err.hidden=false;(falta[0]||mal[0]).focus();return}
-    const tipo=f.dataset.tipo,cod=codigo(tipo),datos=[['Solicitud',tipo],['Código',cod],['Fecha y hora',new Date().toLocaleString('es-AR')]];
+    const tipo=f.dataset.tipo,cod=codigo(tipo),datos=[['Solicitud',tipo],['Código',cod],['Fecha y hora',new Date().toLocaleString('es-AR',{hour12:false,timeZone:'America/Argentina/Buenos_Aires'})+' (hora argentina)']];
     [...f.elements].filter(x=>x.name).forEach(x=>datos.push([x.name,String(x.value).trim()||'—']));
     const asunto=tipo+' · '+cod,cuerpo=datos.map(([a,b])=>a+': '+b).join('\n');
     const bt=f.querySelector('.btn.ama'),btTx=bt.textContent;bt.disabled=true;bt.textContent='Enviando…';
