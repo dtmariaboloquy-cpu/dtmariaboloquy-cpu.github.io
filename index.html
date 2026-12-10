@@ -113,6 +113,8 @@ dialog.fl::backdrop{background:rgba(20,20,18,.6)}
 .fl .ok{padding:6px 20px 22px;display:grid;gap:12px}
 .fl .cod{font-family:'Barlow Condensed',Arial,sans-serif;font-size:30px;font-weight:800;letter-spacing:1px;background:var(--crema);border-radius:12px;padding:10px 14px;text-align:center}
 .fl .err{color:#b42318;font-weight:600;font-size:14px}
+.fl .aviso-datos{font-size:13px;background:var(--crema);border-radius:10px;padding:9px 12px;color:var(--tinta)}
+.fl .aviso-datos a{font-weight:600}
 footer{background:var(--tinta);color:#a9a397;padding:34px 0;font-size:14px}
 footer .c{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 footer a{color:#d9d4c8}
@@ -223,11 +225,13 @@ footer a{color:#d9d4c8}
 <dialog class="fl" id="fl-arrep" aria-labelledby="fl-arrep-t"><div class="cab"><h2 id="fl-arrep-t">Arrepentimiento</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
 <form data-tipo="Arrepentimiento" novalidate>
   <p>Completá tus datos para pedir que se deje sin efecto tu compra. No hace falta iniciar sesión.</p>
+  <p class="aviso-datos">No incluyas datos de salud ni datos de tarjetas. Te va a llegar una copia de la solicitud a tu correo. Más información en la <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p>
   <label>Nombre y apellido<input name="Nombre y apellido" required autocomplete="name"></label>
   <label>Correo electrónico<input name="Correo" type="email" required autocomplete="email"></label>
   <label>Teléfono <span class="opc">(opcional)</span><input name="Teléfono" type="tel" autocomplete="tel"></label>
   <label>¿Qué compraste?<select name="Compra" required><option value="">Elegí una opción</option><option>Plan Metodika Clubes</option><option>Kit Entrenador/a</option><option>Otro producto de la tienda</option></select></label>
   <label>Fecha de compra<input name="Fecha de compra" type="date" required></label>
+  <label>Club o código del club <span class="opc">(si contrataste un plan)</span><input name="Club"></label>
   <label>Número de operación o comprobante <span class="opc">(opcional)</span><input name="Operación"></label>
   <label>Comentario <span class="opc">(opcional)</span><textarea name="Comentario" maxlength="1000"></textarea></label>
   <div class="err" hidden></div>
@@ -236,6 +240,7 @@ footer a{color:#d9d4c8}
 <dialog class="fl" id="fl-baja" aria-labelledby="fl-baja-t"><div class="cab"><h2 id="fl-baja-t">Baja de servicio</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
 <form data-tipo="Baja de servicio" novalidate>
   <p>Completá tus datos para pedir la baja de tu plan. No hace falta iniciar sesión.</p>
+  <p class="aviso-datos">No incluyas datos de salud ni datos de tarjetas. Te va a llegar una copia de la solicitud a tu correo. Más información en la <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p>
   <label>Nombre y apellido<input name="Nombre y apellido" required autocomplete="name"></label>
   <label>Correo de la cuenta<input name="Correo" type="email" required autocomplete="email"></label>
   <label>Nombre del club o equipo<input name="Club" required></label>
@@ -269,7 +274,7 @@ footer a{color:#d9d4c8}
     const bt=f.querySelector('.btn.ama'),btTx=bt.textContent;bt.disabled=true;bt.textContent='Enviando…';
     let directo=false;
     if(ENVIO==='formsubmit'){const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>{if(ac)ac.abort()},15000);
-      try{const fd={_subject:asunto,_template:'table',_captcha:'false'};datos.forEach(([a,b])=>fd[a]=b);
+      try{const fd={_subject:asunto,_template:'table',_captcha:'false'};datos.forEach(([a,b])=>fd[a]=b);const mailP=(f.querySelector('[name=Correo]')||{}).value||'';if(mailP){fd.email=mailP.trim();fd._autoresponse='Recibimos tu solicitud de '+tipo.toLowerCase()+' en METODIKA. Tu código es '+cod+': guardalo, es el número de tu solicitud. Te vamos a responder a este correo. Si no la enviaste vos, avisanos respondiendo este mensaje.'}
       const r=await fetch('https://formsubmit.co/ajax/'+FS_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fd),signal:ac?ac.signal:undefined});
       let j={};try{j=await r.json()}catch(x){}
       directo=r.ok&&(j.success===true||j.success==='true')}catch(x){directo=false}finally{clearTimeout(tm)}}
