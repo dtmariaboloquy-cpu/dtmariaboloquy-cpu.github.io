@@ -77,6 +77,7 @@ section{padding:84px 0}
 .plan li:before{content:"✓";color:var(--ama);font-weight:800;margin-right:9px}
 .plan .btn{margin-top:auto;justify-content:center}
 .aviso{margin-top:22px;color:#bfb9ad;font-size:14.5px}
+.aviso strong{color:#fff}.aviso-reint{margin:0 0 18px;border:1px solid rgba(255,212,0,.35);border-radius:12px;padding:10px 14px}.aviso a{color:#FFD400;font-weight:600}
 /* tienda */
 .prod{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:var(--carta);border:1px solid var(--linea);border-radius:18px;padding:20px}
 .prod img{width:100%;border-radius:12px;display:block}
@@ -182,6 +183,7 @@ footer a{color:#d9d4c8}
 <section id="planes" class="oscura"><div class="c">
   <div class="tit"><div class="eti">Planes</div><h2>Empezá gratis, seguí con el plan que te sirva</h2><p>7 días de prueba con todo incluido. Después elegís el plan según cuántas personas lo usan. Pagando el año, tenés 3 meses gratis.</p></div>
   <div class="toggle" role="group" aria-label="Período"><button class="on" data-p="anual">Anual</button><button data-p="mes">Mensual</button></div>
+  <p class="aviso aviso-reint"><strong>Sin reintegros.</strong> Lo que pagás por un mes o por un año no se devuelve, ni total ni parcialmente, si cancelás, cambiás de plan o dejás de usar la app: seguís con todo hasta el final del período pagado. Se devuelve solo cuando la ley lo exige: arrepentimiento dentro de los 10 días, un cobro por error o duplicado, o si METODIKA no presta el servicio. <a href="/terminos/">Leer los Términos</a>.</p>
   <div class="g3">
     <div class="plan"><h3>DT y PF</h3><div class="per">Hasta 2 personas</div><div class="precio" data-a="$180.000" data-m="$20.000">$180.000 <small>/año</small></div>
       <ul><li>Todos los módulos de la app</li><li>Ideal para DT y preparador/a físico/a</li><li>Datos en la nube</li></ul><a class="btn ama mp-plan" href="https://mpago.la/33ZUg1H" data-a="https://mpago.la/33ZUg1H" data-m="https://mpago.la/2HX58iw" target="_blank" rel="noopener noreferrer">Suscribirme con Mercado Pago</a></div>
@@ -231,7 +233,7 @@ footer a{color:#d9d4c8}
 </form></dialog>
 <dialog class="fl" id="fl-baja" aria-labelledby="fl-baja-t"><div class="cab"><h2 id="fl-baja-t">Baja de servicio</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
 <form data-tipo="Baja de servicio" novalidate>
-  <p>Completá tus datos para pedir la baja. No hace falta iniciar sesión. Si pagás con suscripción de Mercado Pago, al recibir tu pedido la cancelamos para que no se te cobre más. También la podés cancelar vos desde tu cuenta de Mercado Pago, en «Suscripciones».</p>
+  <p>Completá tus datos para pedir la baja. No hace falta iniciar sesión. Si pagás con suscripción de Mercado Pago, al recibir tu pedido la cancelamos para que no se te cobre más. También la podés cancelar vos desde tu cuenta de Mercado Pago, en «Suscripciones». Seguís con acceso hasta el final del período pagado, y lo abonado no se reintegra. Solo se devuelve cuando la ley lo exige: arrepentimiento dentro de los 10 días, un cobro por error o duplicado, o si METODIKA no presta el servicio.</p>
   <p class="aviso-datos">No incluyas datos de salud ni datos de tarjetas. Te va a llegar una copia de la solicitud a tu correo. Más información en la <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p>
   <label>Nombre y apellido<input name="Nombre y apellido" required autocomplete="name"></label>
   <label>Correo de la cuenta<input name="Correo" type="email" required autocomplete="email"></label>
